@@ -11,7 +11,7 @@ let queuePeople=[];
 function renderQueue(){
  const term=($("queue-search")?.value||"").trim().toLocaleLowerCase("pt-BR");
  const filtered=queuePeople.filter(p=>String(p.name||"").toLocaleLowerCase("pt-BR").includes(term));
- $("queue-list").innerHTML=filtered.map((p,i)=>'<div class="person"><div><span class="person-num">'+(i+1)+'</span><strong>'+escapeHtml(p.name||"Candidato não identificado")+'</strong></div><span>'+escapeHtml(String(p.rank||p.position||"—"))+'º</span></div>').join("")||'<div class="empty">'+(queuePeople.length?"Nenhum candidato encontrado.":"Nenhum candidato restante identificado.")+'</div>';
+ $("queue-list").innerHTML=filtered.map((p,i)=>'<div class="person"><div><span class="person-num">'+(i+1)+'</span><strong>'+escapeHtml(String(p.name||"Candidato não identificado").toLocaleLowerCase("pt-BR"))+'</strong></div><span>'+escapeHtml(String(p.rank||p.position||"—"))+'º</span></div>').join("")||'<div class="empty">'+(queuePeople.length?"Nenhum candidato encontrado.":"Nenhum candidato restante identificado.")+'</div>';
 }
 $("queue-search").addEventListener("input",renderQueue);
 function render(data){
