@@ -3,7 +3,7 @@ self.addEventListener("activate",event=>{event.waitUntil(self.clients.claim());}
 self.addEventListener("push",event=>{
  let payload={title:"Convoca ISGH",body:"Há uma atualização nas convocações de Fortaleza.",url:"./"};
  try{if(event.data)payload={...payload,...event.data.json()};}catch{}
- event.waitUntil(self.registration.showNotification(payload.title||"Convoca ISGH",{body:payload.body||"Nova atualização disponível.",tag:payload.tag||"convoca-isgh",data:{url:payload.url||"./"},icon:"./icon-192.png",badge:"./icon-192.png"}));
+ event.waitUntil(self.registration.showNotification(payload.title||"Convoca ISGH",{body:payload.body||"Nova atualização disponível.",tag:payload.tag||"convoca-isgh",data:{url:payload.url||"./"}}));
 });
 self.addEventListener("notificationclick",event=>{
  event.notification.close();
