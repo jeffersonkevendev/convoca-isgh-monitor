@@ -12,3 +12,6 @@
 .you{color:#224675;background:#eaf0f5;border-radius:8px;justify-content:space-between;align-items:center;margin-top:15px;padding:16px;font-size:12px;display:flex}
 .you b{padding-left:7px;font-size:8px}
 @media(max-width:700px){.queue{padding:18px 15px}.person{font-size:11px}.queue-label{font-size:8px}.you{font-size:10px}}
+#queue-list{padding:0}
+.person strong{color:#203d44;font-weight:400;text-transform:capitalize}
+.person>span{color:#687587;white-space:nowrap;font-size:12px}
