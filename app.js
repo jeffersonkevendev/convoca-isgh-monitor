@@ -7,6 +7,13 @@ function showTab(tab){document.querySelectorAll("nav button").forEach(b=>b.class
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 $("method-toggle").addEventListener("click",()=>{$("method-body").hidden=!$("method-body").hidden;});
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+let queuePeople=[];
+function renderQueue(){
+ const term=($("queue-search")?.value||"").trim().toLocaleLowerCase("pt-BR");
+ const filtered=queuePeople.filter(p=>String(p.name||"").toLocaleLowerCase("pt-BR").includes(term));
+ $("queue-list").innerHTML=filtered.map((p,i)=>'<div class="person"><div><span class="person-num">'+(i+1)+'</span><strong>'+escapeHtml(p.name||"Candidato não identificado")+'</strong></div><span>'+escapeHtml(String(p.rank||p.position||"—"))+'º</span></div>').join("")||'<div class="empty">'+(queuePeople.length?"Nenhum candidato encontrado.":"Nenhum candidato restante identificado.")+'</div>';
+}
+$("queue-search").addEventListener("input",renderQueue);
 function render(data){
  if(!data)return;
  $("ahead").textContent=Number.isFinite(data.ahead)?data.ahead:"—";
@@ -17,9 +24,7 @@ function render(data){
  if(Array.isArray(data.publications)){
   $("publications-list").innerHTML=data.publications.slice(0,8).map((p,i)=>'<a class="publication" href="'+escapeHtml(p.url||OFFICIAL)+'" target="_blank" rel="noopener"><span class="file-icon">▤</span><div><h3>Convocação '+escapeHtml(p.number)+(i===0?'<span class="badge">MAIS RECENTE</span>':'')+'</h3><p>'+escapeHtml(p.name||"Publicação oficial")+' <span>·</span> '+escapeHtml(String(p.position||""))+'º</p></div><div class="date">'+escapeHtml(p.date||"Documento oficial")+' ↗</div></a>').join("");
  }
- if(Array.isArray(data.people)){
-  $("queue-list").innerHTML=data.people.map((p,i)=>'<div class="person"><div><span class="person-num">'+(i+1)+'</span><strong>'+escapeHtml(p.name)+'</strong></div><span>'+(p.rank||p.position||"")+'º</span></div>').join("")||'<div class="empty">Nenhum candidato restante identificado.</div>';
- }
+ if(Array.isArray(data.people)){queuePeople=data.people;renderQueue();}
  if(data.warning){
   $("status").textContent=data.warning+(data.updatedAt?" Última consulta: "+new Date(data.updatedAt).toLocaleString("pt-BR")+".":"");
   $("status").className="warning";
