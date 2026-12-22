@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#143a6b">
+  <meta name="description" content="Acompanhamento das convocações de Auxiliar Administrativo do ISGH para Fortaleza.">
+  <title>Convoca ISGH</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="shell">
+  <header>
+    <a class="brand" href="./"><span class="brand-icon">♧</span>convoca<span class="brand-light">ISGH</span></a>
+    <a class="official" href="https://isgh.org.br/ps/processos-seletivos/category/2030-varios-cargos-2025i10" target="_blank" rel="noopener">Site do ISGH ↗</a>
+  </header>
+  <main>
+    <div class="eyebrow"><span></span> PROCESSO SELETIVO 2025I10</div>
+    <div class="intro"><div><h1>De olho na sua vez.</h1><p>Um lugar para acompanhar cada nova convocação.</p></div></div>
+    <section class="profile">
+      <div class="avatar">FO</div>
+      <div class="identity"><h2>Filipe Damasceno Oliveira</h2><p>Auxiliar Administrativo <span>·</span> Código 006</p></div>
+      <div class="city">⌖ &nbsp;Somente Fortaleza</div>
+    </section>
+    <section class="push-box">
+      <div><strong>♧ &nbsp;Avisos de novas convocações</strong><p id="push-copy">Ative os avisos neste dispositivo para receber notificações quando o monitor identificar novidades.</p><p class="push-success" id="push-message" aria-live="polite"></p></div>
+      <div class="push-actions"><button id="push-button" type="button">♧ &nbsp;Ativar avisos</button></div>
+    </section>
+    <nav aria-label="Seções"><button class="active" data-tab="overview">Visão geral</button><button data-tab="queue">Quem está à frente <span id="queue-count">30</span></button></nav>
+    <div id="status" class="warning" role="status">Carregando os dados de referência…</div>
+    <section id="overview">
+      <div class="stats">
+        <section class="hero-card">
+          <div class="hero-top"><span>ATÉ A SUA VEZ</span><span>♧</span></div>
+          <div class="big"><span id="ahead">30</span><span>candidatos</span></div>
+          <p>de Fortaleza entre a última posição confirmada e a sua.</p>
+          <div class="hero-bottom"><span class="dot"></span>Estimativa pela ordem da lista</div>
+        </section>
+        <div class="small-stats">
+          <section class="stat-card"><div class="stat-label">Sua classificação <span>GERAL</span></div><strong>764<span>º</span></strong><p>Lista oficial de ampla concorrência</p></section>
+          <section class="stat-card"><div class="stat-label">Última posição confirmada <span>FORTALEZA</span></div><strong id="last-position">676<span>º</span></strong><p id="last-name">Raquel Maria Romao Da Fonseca</p></section>
+        </div>
+      </div>
+      <section class="explain"><span class="explain-icon">✓</span><div><h3>A contagem considera apenas Fortaleza</h3><p>HRN, HRSC, HRVJ e as demais listas de outras regiões não entram neste número. A diferença entre sua classificação geral e a última posição confirmada não representa, sozinha, a quantidade de pessoas à frente.</p></div></section>
+      <section class="publications"><div class="section-title"><div><h2>Convocações acompanhadas</h2><p>Referências confirmadas e novas publicações identificadas.</p></div><a href="https://isgh.org.br/ps/processos-seletivos/category/2030-varios-cargos-2025i10" target="_blank" rel="noopener">Ver todas ↗</a></div><div id="publications-list"></div></section>
+    </section>
+    <section id="queue" hidden class="queue"><h2>Quem está à frente</h2><p class="muted">A lista nominal será preenchida conforme as convocações oficiais forem processadas.</p><div id="queue-list" class="empty">Aguardando a primeira sincronização do monitor.</div></section>
+    <button class="method" id="method-toggle" type="button">Como funciona o acompanhamento <span>⌄</span></button>
+    <div class="method-body" id="method-body" hidden>O monitor consulta as publicações oficiais do ISGH e considera somente convocações de Auxiliar Administrativo destinadas às unidades de Fortaleza. A classificação e a quantidade de candidatos são estimativas de acompanhamento, não substituem a lista oficial. <p><a href="https://isgh.org.br/ps/processos-seletivos/category/2030-varios-cargos-2025i10" target="_blank" rel="noopener">Consultar a fonte oficial ↗</a></p></div>
+    <footer><span>Convoca ISGH · Acompanhamento independente</span><span id="updated">Dados de referência</span></footer>
+  </main>
+</div>
+<script src="./app.js" defer></script>
+</body>
+</html>
