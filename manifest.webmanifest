@@ -1,1 +1,21 @@
-{"name":"Convoca ISGH","short_name":"Convoca ISGH","start_url":"./","scope":"./","display":"standalone","background_color":"#f6f8fa","theme_color":"#143a6b","lang":"pt-BR"}
+{
+  "id": "convoca-isgh",
+  "name": "Convoca ISGH",
+  "short_name": "Convoca ISGH",
+  "description": "Acompanhe as convocações de Auxiliar Administrativo do ISGH em Fortaleza.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f8fa",
+  "theme_color": "#143a6b",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./icons/convoca-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
